@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172b2a">
+<title>Mi horario · Enrique Guirao</title>
+<style>
+*{box-sizing:border-box}
+:root{color:#172b2a;background:#edf3ee;font-family:system-ui,sans-serif}
+body{margin:0}
+main{width:min(100% - 32px, 740px);margin:clamp(16px,5vw,54px) auto}
+header{background:#172b2a;color:#fff;border-radius:26px;padding:clamp(22px,6vw,48px);position:relative;overflow:hidden}
+header::after{content:"";position:absolute;width:270px;height:270px;right:-110px;bottom:-165px;border:24px solid #26433d;border-radius:50%;pointer-events:none}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:.875rem;letter-spacing:.11em;text-transform:uppercase;color:#bce9ce;font-weight:750}
+button{font:inherit;cursor:pointer}
+.sound{background:#25443c;border:1px solid #507267;border-radius:100px;padding:9px 13px;color:white;font-size:.875rem;min-height:44px}
+h1{font-size:clamp(2.4rem,8vw,4.6rem);letter-spacing:-.065em;line-height:1;margin:24px 0 8px}
+header p{margin:0;color:#d4e4dd}
+nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:18px 0}
+.day{min-height:48px;padding:8px 0;border-radius:13px;border:1px solid #ccd9cf;background:#f9fcf9;color:#233e34;font-size:.875rem;font-weight:700}
+.day:hover{background:#dceee0}
+.day[aria-pressed=true]{background:#19543d;border-color:#19543d;color:white}
+button:focus-visible{outline:3px solid #e08433;outline-offset:3px}
+section{padding:clamp(15px,4vw,27px);background:#fff;border:1px solid #d5e0d7;border-radius:24px}
+.heading{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:15px}
+h2{font-size:clamp(1.45rem,5vw,2rem);letter-spacing:-.04em;margin:0}
+.heading span{font-size:.875rem;color:#446156;font-variant-numeric:tabular-nums;white-space:nowrap}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+li{display:grid;grid-template-columns:4.15rem 1fr;align-items:center;gap:12px;min-height:50px;padding:8px 12px;border-radius:12px;background:#f1f5f2;font-weight:650}
+time{font-variant-numeric:tabular-nums;color:#285745;font-size:.93rem}
+.recreo{background:#fff1cf;color:#63470b}
+.recreo time{color:inherit}
+.salida{background:#dceee4}
+.short{display:none}
+@media(max-width:540px){.short{display:inline}.full{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="top"><span class="brand">Mi horario</span><button class="sound" type="button" aria-pressed="true" aria-label="Sonido" id="sound">♪ Sonido activo</button></div>
+<h1>Enrique Guirao</h1>
+<p>Elige un día para ver tus clases.</p>
+</header>
+<nav aria-label="Días de clase" id="days"></nav>
+<section aria-labelledby="selected" aria-live="polite">
+<div class="heading"><h2 id="selected"></h2><span>08:00–14:30</span></div>
+<ol id="schedule"></ol>
+</section>
+</main>
+<script>
+const days = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes"];
+const shortDays = ["Lun", "Mar", "Mié", "Jue", "Vie"];
+const times = ["08:00", "09:00", "10:00", "11:00", "11:30", "12:30", "13:30", "14:30"];
+const subjects = [
+  ["Economía", "Inglés", "Lengua", "Digitalización", "Latín", "Matemáticas"],
+  ["Digitalización", "Economía", "Latín", "Matemáticas", "Geografía e Historia", "Tutoría"],
+  ["Inglés", "Latín", "Geografía e Historia", "Cultura", "Educación Física", "Lengua"],
+  ["Matemáticas", "Inglés", "Valores", "Digitalización", "Lengua", "Geografía e Historia"],
+  ["Matemáticas", "Inglés", "Educación Física", "Cultura", "Lengua", "Economía"]
+];
+const nav = document.querySelector("#days");
+const soundButton = document.querySelector("#sound");
+const schedule = document.querySelector("#schedule");
+let audio;
+let soundEnabled = true;
+
+async function playTone() {
+  const Audio = window.AudioContext || window.webkitAudioContext;
+  if (!soundEnabled || !Audio) return;
+  try {
+    audio ??= new Audio();
+    if (audio.state === "suspended") await audio.resume();
+    const start = audio.currentTime;
+    const oscillator = audio.createOscillator();
+    const volume = audio.createGain();
+    oscillator.frequency.value = 620;
+    volume.gain.setValueAtTime(0.001, start);
+    volume.gain.exponentialRampToValueAtTime(0.15, start + 0.015);
+    volume.gain.exponentialRampToValueAtTime(0.001, start + 0.16);
+    oscillator.connect(volume);
+    volume.connect(audio.destination);
+    oscillator.start(start);
+    oscillator.stop(start + 0.17);
+  } catch {
+    // El horario sigue disponible si el dispositivo bloquea el audio.
+  }
+}
+
+function showDay(index) {
+  document.querySelector("#selected").textContent = days[index];
+  Array.from(nav.children).forEach((button, position) => {
+    button.setAttribute("aria-pressed", String(position === index));
+  });
+  const classes = subjects[index];
+  const entries = [...classes.slice(0, 3), "Recreo", ...classes.slice(3), "Salida del instituto"];
+  schedule.replaceChildren(...entries.map((name, position) => {
+    const row = document.createElement("li");
+    if (position === 3) row.className = "recreo";
+    if (position === 7) row.className = "salida";
+    const time = document.createElement("time");
+    time.dateTime = times[position];
+    time.textContent = times[position];
+    const label = document.createElement("span");
+    label.textContent = name;
+    row.append(time, label);
+    return row;
+  }));
+}
+
+days.forEach((name, index) => {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "day";
+  button.setAttribute("aria-label", name);
+  button.innerHTML = '<span class="full">' + name + '</span><span class="short">' + shortDays[index] + '</span>';
+  button.addEventListener("click", () => {
+    showDay(index);
+    void playTone();
+  });
+  nav.append(button);
+});
+soundButton.addEventListener("click", () => {
+  soundEnabled = !soundEnabled;
+  soundButton.setAttribute("aria-pressed", String(soundEnabled));
+  soundButton.textContent = soundEnabled ? "♪ Sonido activo" : "♪ Sonido silenciado";
+  void playTone();
+});
+const weekday = new Date().getDay();
+showDay(weekday >= 1 && weekday <= 5 ? weekday - 1 : 0);
+</script>
+</body>
+</html>
