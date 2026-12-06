@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "Mi horario",
+  "short_name": "Mi horario",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1d2032",
+  "theme_color": "#28374a",
+  "icons": [
+    {
+      "src": "./icon-1024.jpg",
+      "sizes": "1024x1024",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}
