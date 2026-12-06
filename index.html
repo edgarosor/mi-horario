@@ -35,11 +35,7 @@ h2 { font-size: clamp(1.7rem,5vw,2.55rem); margin: 0; letter-spacing: -.045em; l
 ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px }
 li { display: grid; grid-template-columns: 3.65rem 1fr; align-items: start; gap: 10px; position: relative }
 time { padding-top: 15px; color: #ffbaaa; font-size: .9rem; font-weight: 700; font-variant-numeric: tabular-nums }
-.class-card,.milestone,#day-message { border: 1px solid #ffffff1f; border-radius: 17px; background: #2d304a; padding: 11px 13px; min-height: 46px; border-inline-start: 4px solid #f64668 }
-li:nth-child(3n+2) .class-card { border-inline-start-color: #fe9677 }
-li:nth-child(3n) .class-card { border-inline-start-color: #b178a2 }
-.class-card { min-width: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px }
-.class-card > span { font-size: 1.05rem; font-weight: 750 }
+.milestone,#day-message { border: 1px solid #ffffff1f; border-radius: 17px; background: #2d304a; padding: 11px 13px; min-height: 46px; border-inline-start: 4px solid #f64668 }
 .milestone { color: #ffd5c8; background: #442d46; border-inline-start-color: #fe9677 }
 .salida .milestone { background: #292a40; border-inline-start-color: #817dad }
 .class-actions,.task-actions { display: flex; flex-wrap: wrap; gap: 6px }
@@ -135,6 +131,32 @@ summary,.action[data-kind="add"] {
 @media (prefers-reduced-motion: reduce) {
   :is(.sound,.day,.action,summary) { transition: none }
 }
+
+details.class-card { min-width: 0; margin: 0 }
+.class-card > summary {
+  display: flex;
+  padding: 6px 15px 6px 5px;
+  min-height: 53px;
+  gap: 10px;
+  font-size: 1.03rem;
+  --face-top: #b9416d;
+  --face-bottom: #852e56;
+}
+.class-card > summary::before { flex-basis: 34px; height: 34px }
+.class-card > summary::after { margin-left: auto; flex: 0 0 7px }
+.class-card > summary .control-icon { left: 6px; width: 34px; height: 34px }
+.class-card > summary.open-seen .control-icon { color: #862752 }
+.class-card > summary.open-seen::before { background: radial-gradient(circle at 30% 20%,#fff0dd,#fe9677) }
+li:nth-child(3n+2) .class-card > summary { --face-top: #55486f; --face-bottom: #383657; --rim: #9c8eb5 }
+li:nth-child(3n) .class-card > summary { --face-top: #a55370; --face-bottom: #743954; --rim: #e48ea9 }
+.class-panel {
+  background: #2d304a;
+  border: 1px solid #ffffff25;
+  border-radius: 17px;
+  padding: 12px;
+  margin-top: 9px;
+}
+.class-panel .task-list { margin-top: 12px }
 </style>
 </head>
 <body>
@@ -309,7 +331,7 @@ form.addEventListener("submit", event => {
   record.tasks.push(task);
   status.textContent = saveRecords() ? "Deber guardado en este navegador." : "El navegador no pudo guardar el deber de forma permanente.";
   dialog.close();
-  showDay(currentDay);
+  showDay(currentDay, key);
   schedule.querySelector('[data-class="' + key + '"]')?.focus();
   if (destination === "notes") void shareNote(subject, task);
   if (destination === "calendar") exportCalendar(subject, task);
@@ -338,7 +360,7 @@ async function playTone() {
   }
 }
 
-function showDay(index) {
+function showDay(index, openClass) {
   currentDay = index;
   backToday.hidden = index === today;
   heading.textContent = (index === today ? "Hoy · " : "") + allDays[index];
@@ -363,16 +385,24 @@ function showDay(index) {
     time.textContent = times[position];
     const label = document.createElement("span");
     label.textContent = name;
-    row.append(time, label);
+    row.append(time);
     if (position === 3 || position === 7) {
       label.className = "milestone";
+      row.append(label);
       return row;
     }
     const key = index + "-" + position;
     const record = records[key] ?? {seen:false, tasks:[]};
+    const card = document.createElement("details");
+    card.className = "class-card";
+    card.open = key === openClass;
+    const summary = document.createElement("summary");
+    const icon = document.createElement("span");
+    icon.className = "control-icon";
+    icon.setAttribute("aria-hidden", "true");
+    summary.append(icon, label);
     const info = document.createElement("div");
-    info.className = "class-card";
-    info.append(label);
+    info.className = "class-panel";
     const actions = document.createElement("div");
     actions.className = "class-actions";
     const seen = action("Visto", () => {
@@ -383,6 +413,8 @@ function showDay(index) {
     }, "✓");
     function updateSeen() {
       seen.setAttribute("aria-pressed", String(record.seen));
+      summary.classList.toggle("open-seen", record.seen);
+      icon.textContent = record.seen ? "✓" : "≡";
     }
     seen.setAttribute("aria-label", "Visto · " + name);
     updateSeen();
@@ -411,7 +443,8 @@ function showDay(index) {
       item.append(text, options);
       info.append(item);
     }
-    row.append(info);
+    card.append(summary, info);
+    row.append(card);
     return row;
   }));
 }
