@@ -262,7 +262,7 @@ function showDay(index, openClass) {
     return;
   }
   const classes = subjects[index];
-  const entries = [...classes.slice(0, 3), "Recreo", ...classes.slice(3), "Salida del instituto"];
+  const entries = [...classes.slice(0, 3), "RECREO", ...classes.slice(3), "SALIDA DEL INSTITUTO"];
   schedule.replaceChildren(...entries.map((name, position) => {
     const row = document.createElement("li");
     if (position === 3) row.className = "recreo";
