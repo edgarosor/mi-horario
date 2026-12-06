@@ -59,18 +59,94 @@ dialog p,#status { margin: 0; font-size: .9rem; color: #ffe6df }
 .short { display: none }
 @media(max-width:540px) { .short { display: inline } .full { display: none } }
 @media(max-width:390px) { li { grid-template-columns: 3.1rem 1fr; gap: 5px } .heading { flex-wrap: wrap } }
+
+[hidden] { display: none !important }
+/* Raised, glossy controls in the Embers palette. */
+:is(.sound,.day,.action,summary) {
+  --face-top: #41436a;
+  --face-bottom: #353653;
+  --rim: #8586aa;
+  --ink: #41436a;
+  --shine: #8586aa4d;
+  position: relative;
+  color: #fff8f8;
+  background: linear-gradient(180deg,#ffffff22,transparent 46%), linear-gradient(180deg,var(--face-top),var(--face-bottom));
+  border: 1px solid var(--rim);
+  box-shadow: inset 0 1px 1px #ffffff5c,inset 0 -2px 0 #0003,0 3px 0 #151525,0 7px 12px var(--shine);
+  text-shadow: 0 1px 1px #0005;
+  transition: box-shadow .15s,transform .15s;
+}
+:is(.sound,.action,summary) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 7px;
+  min-height: 44px;
+  padding: 4px 11px 4px 4px;
+}
+:is(.sound,.action,summary)::before {
+  content: "";
+  flex: 0 0 29px;
+  height: 29px;
+  border-radius: 50%;
+  border: 1px solid #fff9;
+  background: radial-gradient(circle at 30% 20%,#fff6f3,#eac4d3 65%,#bc9cbb);
+  box-shadow: inset 0 -1px 3px #9840633d,0 2px 5px #17162666;
+}
+.control-icon {
+  position: absolute;
+  left: 5px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  color: var(--ink);
+  text-shadow: none;
+  font-size: 1rem;
+  font-weight: 850;
+  pointer-events: none;
+}
+summary,.action[data-kind="add"] {
+  --face-top: #b9416d;
+  --face-bottom: #852e56;
+  --rim: #f984a2;
+  --ink: #862752;
+  --shine: #f6466840;
+}
+:is(.day[aria-pressed=true],.action[aria-pressed=true],.primary) {
+  --face-top: #ffbc9b;
+  --face-bottom: #fe9677;
+  --rim: #ffd1b9;
+  --ink: #862752;
+  --shine: #fe96774d;
+  color: #371c36;
+  text-shadow: none;
+}
+:is(.sound,.day,.action,summary):hover {
+  box-shadow: inset 0 1px 2px #ffffff88,inset 0 -2px 0 #0003,0 3px 0 #151525,0 8px 15px var(--shine);
+  transform: translateY(-1px);
+}
+:is(.sound,.day,.action,summary):active {
+  transform: translateY(2px);
+  box-shadow: inset 0 1px 3px #0004,0 1px 0 #151525;
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.sound,.day,.action,summary) { transition: none }
+}
 </style>
 </head>
 <body>
 <main>
 <header>
-<div class="top"><span class="brand">Mi horario</span><button class="sound" type="button" aria-pressed="true" aria-label="Sonido" id="sound">♪ Sonido activo</button></div>
+<div class="top"><span class="brand">Mi horario</span><button class="sound" type="button" aria-pressed="true" aria-label="Sonido" id="sound"><span class="control-icon" aria-hidden="true">♪</span><span id="sound-label">Sonido activo</span></button></div>
 <h1>Enrique Guirao</h1>
 
 </header>
 <details id="day-picker">
-<summary>Ver otros días</summary>
-<button type="button" class="action" id="back-today" hidden>Volver a hoy</button>
+<summary><span class="control-icon" aria-hidden="true">▦</span>Ver otros días</summary>
+<button type="button" class="action" id="back-today" hidden><span class="control-icon" aria-hidden="true">↶</span>Volver a hoy</button>
 <nav aria-label="Días de clase" id="days"></nav>
 </details>
 <section aria-labelledby="selected" aria-live="polite">
@@ -86,10 +162,10 @@ dialog p,#status { margin: 0; font-size: .9rem; color: #ffe6df }
 <label>Fecha de entrega<input name="due" type="date"></label>
 <p>Elige una fecha para añadir el deber a Calendario.</p>
 <div class="task-actions">
-<button class="action primary" type="submit">Guardar</button>
-<button class="action" type="submit" value="notes">Compartir a Notas</button>
-<button class="action" type="submit" value="calendar">Añadir a Calendario</button>
-<button class="action" type="button" id="cancel">Cancelar</button>
+<button class="action primary" type="submit"><span class="control-icon" aria-hidden="true">✓</span>Guardar</button>
+<button class="action" type="submit" value="notes"><span class="control-icon" aria-hidden="true">≡</span>Compartir a Notas</button>
+<button class="action" type="submit" value="calendar"><span class="control-icon" aria-hidden="true">▦</span>Añadir a Calendario</button>
+<button class="action" type="button" id="cancel"><span class="control-icon" aria-hidden="true">×</span>Cancelar</button>
 </div>
 </form>
 </dialog>
@@ -136,11 +212,17 @@ function saveRecords() {
   }
 }
 
-function action(label, handler) {
+function action(label, handler, symbol) {
   const button = document.createElement("button");
   button.type = "button";
   button.className = "action";
-  button.textContent = label;
+  const icon = document.createElement("span");
+  icon.className = "control-icon";
+  icon.setAttribute("aria-hidden", "true");
+  icon.textContent = symbol;
+  const caption = document.createElement("span");
+  caption.textContent = label;
+  button.append(icon, caption);
   button.addEventListener("click", handler);
   return button;
 }
@@ -298,9 +380,8 @@ function showDay(index) {
       records[key] = record;
       updateSeen();
       status.textContent = saveRecords() ? "" : "El navegador no pudo guardar el cambio de forma permanente.";
-    });
+    }, "✓");
     function updateSeen() {
-      seen.textContent = record.seen ? "✓ Visto" : "Visto";
       seen.setAttribute("aria-pressed", String(record.seen));
     }
     seen.setAttribute("aria-label", "Visto · " + name);
@@ -312,7 +393,8 @@ function showDay(index) {
       description.setCustomValidity("");
       document.querySelector("#homework-title").textContent = "Deber de " + name;
       dialog.showModal();
-    });
+    }, "+");
+    add.dataset.kind = "add";
     add.dataset.class = key;
     add.setAttribute("aria-label", "Añadir deber · " + name);
     actions.append(seen, add);
@@ -324,8 +406,8 @@ function showDay(index) {
       text.textContent = task.text + (task.due ? " · Entrega " + task.due : "");
       const options = document.createElement("div");
       options.className = "task-actions";
-      options.append(action("Compartir a Notas", () => void shareNote(name, task)));
-      if (task.due) options.append(action("Añadir a Calendario", () => exportCalendar(name, task)));
+      options.append(action("Compartir a Notas", () => void shareNote(name, task), "≡"));
+      if (task.due) options.append(action("Añadir a Calendario", () => exportCalendar(name, task), "▦"));
       item.append(text, options);
       info.append(item);
     }
@@ -351,7 +433,7 @@ days.forEach((name, index) => {
 soundButton.addEventListener("click", () => {
   soundEnabled = !soundEnabled;
   soundButton.setAttribute("aria-pressed", String(soundEnabled));
-  soundButton.textContent = soundEnabled ? "♪ Sonido activo" : "♪ Sonido silenciado";
+  document.querySelector("#sound-label").textContent = soundEnabled ? "Sonido activo" : "Sonido silenciado";
   void playTone();
 });
 backToday.addEventListener("click", () => {
