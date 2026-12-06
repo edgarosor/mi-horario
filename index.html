@@ -3,177 +3,66 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#28374a">
+<meta name="theme-color" content="#ffffff">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 <link rel="manifest" href="./manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Mi horario">
 <title>Mi horario · Enrique Guirao</title>
 <style>
 * { box-sizing: border-box }
-:root { color-scheme: dark; font-family: system-ui,sans-serif; color: #fff4f1; background: #1d2032; accent-color: #fe9677 }
-body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse at 75% 0, #41436a 0, transparent 52rem), #1d2032 }
-main { width: min(100% - 32px, 800px); margin: clamp(16px,5vw,56px) auto }
-header { isolation: isolate; overflow: hidden; position: relative; padding: clamp(20px,5vw,44px); border-radius: 30px; background: linear-gradient(125deg,#323553 13%,#592f51 65%,#984063); border: 1px solid #ffffff26 }
-header::before,header::after { content: ""; position: absolute; z-index: -1; pointer-events: none; border-radius: 50%; aspect-ratio: 1 }
-header::before { width: clamp(140px,30vw,320px); top: 38%; right: -7%; background: linear-gradient(130deg,#f64668,#fe9677 75%); opacity: .8 }
-header::after { width: clamp(120px,24vw,240px); top: 28%; right: 3%; border: 1px solid #ffc8b4; opacity: .6 }
-.top,.heading { display: flex; justify-content: space-between; align-items: center; gap: 12px }
-.brand { color: #ffd1c2; font-weight: 750; font-size: .9rem; letter-spacing: .13em; text-transform: uppercase }
-h1 { margin: 24px 0 0; max-width: 13ch; font-size: clamp(2.65rem,9vw,5.75rem); line-height: .96; letter-spacing: -.075em; text-wrap: balance }
-button,summary { font: inherit; cursor: pointer }
-button:focus-visible,summary:focus-visible { outline: 2px solid #fe9677; outline-offset: 3px }
-.sound,.day,.action,summary { color: inherit; background: #32344f; border: 1px solid #ffffff29; min-height: 44px; border-radius: 100px; padding: 8px 13px; font-size: .875rem; font-weight: 650 }
-.sound { background: #24253ce8; white-space: nowrap }
-details { margin: 15px 0 20px }
-summary { display: inline-flex; align-items: center; gap: 10px; list-style: none }
-summary::-webkit-details-marker { display: none }
-summary::after { content: ""; width: 7px; height: 7px; border-right: 2px solid #fe9677; border-bottom: 2px solid #fe9677; transform: rotate(45deg); margin: -4px 2px 0 0 }
-details[open] summary::after { transform: rotate(225deg); margin-top: 4px }
-nav { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 5px; margin-top: 10px }
-.day { padding-inline: 3px }
-.day[aria-pressed=true],.primary { background: #fe9677; color: #251c2c; border-color: #fe9677 }
-.heading { align-items: end; margin: 0 0 16px; padding: 0 3px }
-h2 { font-size: clamp(1.7rem,5vw,2.55rem); margin: 0; letter-spacing: -.045em; line-height: 1.08 }
-#session-hours { font-size: .875rem; color: #e7c8d7; white-space: nowrap; font-variant-numeric: tabular-nums }
-ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px }
-li { display: grid; grid-template-columns: 3.65rem 1fr; align-items: start; gap: 10px; position: relative }
-time { padding-top: 15px; color: #ffbaaa; font-size: .9rem; font-weight: 700; font-variant-numeric: tabular-nums }
-.milestone,#day-message { border: 1px solid #ffffff1f; border-radius: 17px; background: #2d304a; padding: 11px 13px; min-height: 46px; border-inline-start: 4px solid #f64668 }
-.milestone { color: #ffd5c8; background: #442d46; border-inline-start-color: #fe9677 }
-.salida .milestone { background: #292a40; border-inline-start-color: #817dad }
+:root { color-scheme: light; color: #141414; background: #fff; font-family: system-ui,sans-serif; accent-color: #141414 }
+body { margin: 0 }
+main { width: min(100% - 32px, 760px); margin: clamp(20px,6vw,56px) auto }
+header { padding: 0 0 20px; border-bottom: 3px solid #141414 }
+.brand { font-size: .875rem; font-weight: 700 }
+h1 { margin: 4px 0 0; font-size: clamp(2.15rem,8vw,4.35rem); line-height: 1.05; letter-spacing: -.055em }
+button,summary { font: inherit; cursor: pointer; border-radius: 0 }
+button:focus-visible,summary:focus-visible { outline: 2px solid #141414; outline-offset: 3px }
+nav { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: 5px; margin: 18px 0 28px }
+.day,.action { min-height: 44px; padding: 7px 10px; border: 1px solid #141414; background: #fff; color: #141414; font-size: .875rem; font-weight: 650 }
+.day { padding-inline: 1px }
+.action { display: inline-flex; gap: 5px; align-items: center }
+.day:hover,.action:hover,.class-card > summary:hover { background: #ececec }
+.day[aria-pressed=true],.action[aria-pressed=true],.primary { background: #141414; color: #fff }
+.heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; margin-bottom: 14px }
+h2 { margin: 0; font-size: clamp(1.55rem,5vw,2.1rem); line-height: 1.15; letter-spacing: -.04em }
+#session-hours,time { font-variant-numeric: tabular-nums; font-size: .875rem }
+ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px }
+li { display: grid; grid-template-columns: 3.65rem minmax(0,1fr); align-items: start; gap: 7px }
+time { min-height: 48px; display: grid; place-items: center; background: #141414; color: #fff; font-weight: 700 }
+.class-card { min-width: 0 }
+.class-card > summary,.milestone,#day-message { border: 1px solid #aaa; padding: 10px 12px; min-height: 48px }
+.class-card > summary { display: flex; align-items: center; gap: 8px; border-color: #141414; font-weight: 700; list-style: none }
+.class-card > summary::-webkit-details-marker { display: none }
+.class-card > summary .control-icon:empty { display: none }
+.class-card > summary::after { content: ""; flex: 0 0 7px; height: 7px; margin-left: auto; margin-right: 3px; border: solid #141414; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg) }
+.class-card[open] > summary::after { transform: translateY(2px) rotate(225deg) }
+.milestone,#day-message { display: flex; align-items: center; background: #f1f1f1; font-weight: 650 }
+.class-panel { border: 1px solid #aaa; border-top: 0; padding: 10px }
 .class-actions,.task-actions { display: flex; flex-wrap: wrap; gap: 6px }
-.action { padding: 5px 10px; min-height: 40px }
-.action[aria-pressed=true] { border-color: #fe9677; color: #ffd0c0 }
-button:hover,summary:hover { box-shadow: inset 0 0 0 1px #fe9677 }
-.task-list { width: 100%; padding: 8px 0 0; border-top: 1px solid #ffffff26; font-size: .875rem; color: #ffe6e1; overflow-wrap: anywhere; white-space: pre-wrap }
+.task-list { margin-top: 10px; padding-top: 10px; border-top: 1px solid #bbb; overflow-wrap: anywhere; white-space: pre-wrap }
 .task-list .task-actions { margin-top: 6px }
-dialog { width: min(460px,calc(100% - 32px)); max-height: 90dvh; border: 1px solid #fe9677; border-radius: 22px; background: #292b44; color: #fff4f1; padding: 20px }
-dialog::backdrop { background: #141626d9 }
+dialog { width: min(460px,calc(100% - 32px)); max-height: 90dvh; border: 2px solid #141414; color: inherit; background: #fff; padding: 18px }
+dialog::backdrop { background: #0008 }
 dialog form { display: grid; gap: 12px }
 dialog label { display: grid; gap: 4px; font-weight: 650 }
-dialog textarea,dialog input { width: 100%; font: inherit; padding: 8px; border: 1px solid #a87d9a; border-radius: 8px; background: #1d2032; color: inherit }
-dialog p,#status { margin: 0; font-size: .9rem; color: #ffe6df }
+dialog textarea,dialog input { width: 100%; font: inherit; padding: 8px; border: 1px solid #141414; border-radius: 0 }
+dialog p,#status { margin: 0; font-size: .875rem }
 #status:not(:empty) { margin-top: 12px }
-#back-today { margin-inline-start: 5px }
-.short { display: none }
-@media(max-width:540px) { .short { display: inline } .full { display: none } }
-@media(max-width:390px) { li { grid-template-columns: 3.1rem 1fr; gap: 5px } .heading { flex-wrap: wrap } }
-
 [hidden] { display: none !important }
-/* Raised, glossy controls in the Embers palette. */
-:is(.sound,.day,.action,summary) {
-  --face-top: #41436a;
-  --face-bottom: #353653;
-  --rim: #8586aa;
-  --ink: #41436a;
-  --shine: #8586aa4d;
-  position: relative;
-  color: #fff8f8;
-  background: linear-gradient(180deg,#ffffff22,transparent 46%), linear-gradient(180deg,var(--face-top),var(--face-bottom));
-  border: 1px solid var(--rim);
-  box-shadow: inset 0 1px 1px #ffffff5c,inset 0 -2px 0 #0003,0 3px 0 #151525,0 7px 12px var(--shine);
-  text-shadow: 0 1px 1px #0005;
-  transition: box-shadow .15s,transform .15s;
-}
-:is(.sound,.action,summary) {
-  display: inline-flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 7px;
-  min-height: 44px;
-  padding: 4px 11px 4px 4px;
-}
-:is(.sound,.action,summary)::before {
-  content: "";
-  flex: 0 0 29px;
-  height: 29px;
-  border-radius: 50%;
-  border: 1px solid #fff9;
-  background: radial-gradient(circle at 30% 20%,#fff6f3,#eac4d3 65%,#bc9cbb);
-  box-shadow: inset 0 -1px 3px #9840633d,0 2px 5px #17162666;
-}
-.control-icon {
-  position: absolute;
-  left: 5px;
-  top: 50%;
-  transform: translateY(-50%);
-  display: grid;
-  place-items: center;
-  width: 29px;
-  height: 29px;
-  color: var(--ink);
-  text-shadow: none;
-  font-size: 1rem;
-  font-weight: 850;
-  pointer-events: none;
-}
-summary,.action[data-kind="add"] {
-  --face-top: #b9416d;
-  --face-bottom: #852e56;
-  --rim: #f984a2;
-  --ink: #862752;
-  --shine: #f6466840;
-}
-:is(.day[aria-pressed=true],.action[aria-pressed=true],.primary) {
-  --face-top: #ffbc9b;
-  --face-bottom: #fe9677;
-  --rim: #ffd1b9;
-  --ink: #862752;
-  --shine: #fe96774d;
-  color: #371c36;
-  text-shadow: none;
-}
-:is(.sound,.day,.action,summary):hover {
-  box-shadow: inset 0 1px 2px #ffffff88,inset 0 -2px 0 #0003,0 3px 0 #151525,0 8px 15px var(--shine);
-  transform: translateY(-1px);
-}
-:is(.sound,.day,.action,summary):active {
-  transform: translateY(2px);
-  box-shadow: inset 0 1px 3px #0004,0 1px 0 #151525;
-}
-@media (prefers-reduced-motion: reduce) {
-  :is(.sound,.day,.action,summary) { transition: none }
-}
-
-details.class-card { min-width: 0; margin: 0 }
-.class-card > summary {
-  display: flex;
-  padding: 6px 15px 6px 5px;
-  min-height: 53px;
-  gap: 10px;
-  font-size: 1.03rem;
-  --face-top: #b9416d;
-  --face-bottom: #852e56;
-}
-.class-card > summary::before { flex-basis: 34px; height: 34px }
-.class-card > summary::after { margin-left: auto; flex: 0 0 7px }
-.class-card > summary .control-icon { left: 6px; width: 34px; height: 34px }
-.class-card > summary.open-seen .control-icon { color: #862752 }
-.class-card > summary.open-seen::before { background: radial-gradient(circle at 30% 20%,#fff0dd,#fe9677) }
-li:nth-child(3n+2) .class-card > summary { --face-top: #55486f; --face-bottom: #383657; --rim: #9c8eb5 }
-li:nth-child(3n) .class-card > summary { --face-top: #a55370; --face-bottom: #743954; --rim: #e48ea9 }
-.class-panel {
-  background: #2d304a;
-  border: 1px solid #ffffff25;
-  border-radius: 17px;
-  padding: 12px;
-  margin-top: 9px;
-}
-.class-panel .task-list { margin-top: 12px }
+.short { display: none }
+@media (max-width: 660px) { .short { display: inline } .full { display: none } }
+@media (max-width: 380px) { main { width: calc(100% - 20px) } nav { gap: 3px } li { grid-template-columns: 3.1rem minmax(0,1fr) } }
 </style>
 </head>
 <body>
 <main>
 <header>
-<div class="top"><span class="brand">Mi horario</span><button class="sound" type="button" aria-pressed="true" aria-label="Sonido" id="sound"><span class="control-icon" aria-hidden="true">♪</span><span id="sound-label">Sonido activo</span></button></div>
+<span class="brand">Mi horario</span>
 <h1>Enrique Guirao</h1>
 
 </header>
-<details id="day-picker">
-<summary><span class="control-icon" aria-hidden="true">▦</span>Ver otros días</summary>
-<button type="button" class="action" id="back-today" hidden><span class="control-icon" aria-hidden="true">↶</span>Volver a hoy</button>
-<nav aria-label="Días de clase" id="days"></nav>
-</details>
+<nav aria-label="Días de la semana" id="days"></nav>
 <section aria-labelledby="selected" aria-live="polite">
 <div class="heading"><h2 id="selected" tabindex="-1"></h2><span id="session-hours">08:00–14:30</span></div>
 <p id="day-message" hidden>Hoy no hay clases.</p>
@@ -196,8 +85,8 @@ li:nth-child(3n) .class-card > summary { --face-top: #a55370; --face-bottom: #74
 </dialog>
 </main>
 <script>
-const days = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes"];
-const shortDays = ["Lun", "Mar", "Mié", "Jue", "Vie"];
+const days = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"];
+const shortDays = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"];
 const times = ["08:00", "09:00", "10:00", "11:00", "11:30", "12:30", "13:30", "14:30"];
 const subjects = [
   ["Economía", "Inglés", "Lengua", "Digitalización", "Latín", "Matemáticas"],
@@ -207,12 +96,8 @@ const subjects = [
   ["Matemáticas", "Inglés", "Educación Física", "Cultura", "Lengua", "Economía"]
 ];
 const nav = document.querySelector("#days");
-const dayPicker = document.querySelector("#day-picker");
 const heading = document.querySelector("#selected");
-const backToday = document.querySelector("#back-today");
 const today = (new Date().getDay() + 6) % 7;
-const allDays = [...days, "Sábado", "Domingo"];
-const soundButton = document.querySelector("#sound");
 const schedule = document.querySelector("#schedule");
 const dialog = document.querySelector("#homework");
 const form = document.querySelector("#homework-form");
@@ -339,11 +224,9 @@ form.addEventListener("submit", event => {
   if (destination === "notes") void shareNote(subject, task);
   if (destination === "calendar") exportCalendar(subject, task);
 });
-let soundEnabled = true;
-
 async function playTone() {
   const Audio = window.AudioContext || window.webkitAudioContext;
-  if (!soundEnabled || !Audio) return;
+  if (!Audio) return;
   try {
     audio ??= new Audio();
     if (audio.state === "suspended") await audio.resume();
@@ -365,11 +248,12 @@ async function playTone() {
 
 function showDay(index, openClass) {
   currentDay = index;
-  backToday.hidden = index === today;
-  heading.textContent = (index === today ? "Hoy · " : "") + allDays[index];
-  const hasClasses = index < days.length;
+  heading.textContent = (index === today ? "Hoy · " : "") + days[index];
+  const hasClasses = index < subjects.length;
   document.querySelector("#session-hours").hidden = !hasClasses;
-  document.querySelector("#day-message").hidden = hasClasses;
+  const message = document.querySelector("#day-message");
+  message.hidden = hasClasses;
+  if (!hasClasses) message.textContent = index === today ? "Hoy no hay clases." : "No hay clases.";
   Array.from(nav.children).forEach((button, position) => {
     button.setAttribute("aria-pressed", String(position === index));
   });
@@ -416,8 +300,7 @@ function showDay(index, openClass) {
     }, "✓");
     function updateSeen() {
       seen.setAttribute("aria-pressed", String(record.seen));
-      summary.classList.toggle("open-seen", record.seen);
-      icon.textContent = record.seen ? "✓" : "≡";
+      icon.textContent = record.seen ? "✓" : "";
     }
     seen.setAttribute("aria-label", "Visto · " + name);
     updateSeen();
@@ -429,7 +312,6 @@ function showDay(index, openClass) {
       document.querySelector("#homework-title").textContent = "Deber de " + name;
       dialog.showModal();
     }, "+");
-    add.dataset.kind = "add";
     add.dataset.class = key;
     add.setAttribute("aria-label", "Añadir deber · " + name);
     actions.append(seen, add);
@@ -460,23 +342,9 @@ days.forEach((name, index) => {
   button.innerHTML = '<span class="full">' + name + '</span><span class="short">' + shortDays[index] + '</span>';
   button.addEventListener("click", () => {
     showDay(index);
-    dayPicker.open = false;
-    heading.focus();
     void playTone();
   });
   nav.append(button);
-});
-soundButton.addEventListener("click", () => {
-  soundEnabled = !soundEnabled;
-  soundButton.setAttribute("aria-pressed", String(soundEnabled));
-  document.querySelector("#sound-label").textContent = soundEnabled ? "Sonido activo" : "Sonido silenciado";
-  void playTone();
-});
-backToday.addEventListener("click", () => {
-  showDay(today);
-  dayPicker.open = false;
-  heading.focus();
-  void playTone();
 });
 showDay(today);
 </script>
