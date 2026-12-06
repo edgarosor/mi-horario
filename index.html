@@ -3,38 +3,55 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#172b2a">
+<meta name="theme-color" content="#28374a">
 <title>Mi horario · Enrique Guirao</title>
 <style>
 *{box-sizing:border-box}
-:root{color:#172b2a;background:#edf3ee;font-family:system-ui,sans-serif}
+:root{color:#28374a;background:#28374a;font-family:system-ui,sans-serif}
 body{margin:0}
 main{width:min(100% - 32px, 740px);margin:clamp(16px,5vw,54px) auto}
-header{background:#172b2a;color:#fff;border-radius:26px;padding:clamp(22px,6vw,48px);position:relative;overflow:hidden}
-header::after{content:"";position:absolute;width:270px;height:270px;right:-110px;bottom:-165px;border:24px solid #26433d;border-radius:50%;pointer-events:none}
+header{background:#28374a;color:#fff;border-radius:26px;padding:clamp(22px,6vw,48px);position:relative;overflow:hidden}
+header::after{content:"";position:absolute;width:270px;height:270px;right:-110px;bottom:-165px;border:24px solid #41436a;border-radius:50%;pointer-events:none}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{font-size:.875rem;letter-spacing:.11em;text-transform:uppercase;color:#bce9ce;font-weight:750}
+.brand{font-size:.875rem;letter-spacing:.11em;text-transform:uppercase;color:#fe9677;font-weight:750}
 button{font:inherit;cursor:pointer}
-.sound{background:#25443c;border:1px solid #507267;border-radius:100px;padding:9px 13px;color:white;font-size:.875rem;min-height:44px}
+.sound{background:#41436a;border:1px solid #984063;border-radius:100px;padding:9px 13px;color:white;font-size:.875rem;min-height:44px}
 h1{font-size:clamp(2.4rem,8vw,4.6rem);letter-spacing:-.065em;line-height:1;margin:24px 0 8px}
-header p{margin:0;color:#d4e4dd}
+header p{margin:0;color:#ffe6df}
 nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:18px 0}
-.day{min-height:48px;padding:8px 0;border-radius:13px;border:1px solid #ccd9cf;background:#f9fcf9;color:#233e34;font-size:.875rem;font-weight:700}
-.day:hover{background:#dceee0}
-.day[aria-pressed=true]{background:#19543d;border-color:#19543d;color:white}
-button:focus-visible{outline:3px solid #e08433;outline-offset:3px}
-section{padding:clamp(15px,4vw,27px);background:#fff;border:1px solid #d5e0d7;border-radius:24px}
+.day{min-height:48px;padding:8px 0;border-radius:13px;border:1px solid #f64668;background:#41436a;color:#fff;font-size:.875rem;font-weight:700}
+.day:hover{background:#984063}
+.day[aria-pressed=true]{background:#984063;border-color:#984063;color:white}
+button:focus-visible{outline:3px solid #fe9677;outline-offset:3px}
+section{padding:clamp(15px,4vw,27px);background:#fff;border:1px solid #984063;border-radius:24px}
 .heading{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:15px}
 h2{font-size:clamp(1.45rem,5vw,2rem);letter-spacing:-.04em;margin:0}
-.heading span{font-size:.875rem;color:#446156;font-variant-numeric:tabular-nums;white-space:nowrap}
+.heading span{font-size:.875rem;color:#41436a;font-variant-numeric:tabular-nums;white-space:nowrap}
 ol{list-style:none;margin:0;padding:0;display:grid;gap:7px}
-li{display:grid;grid-template-columns:4.15rem 1fr;align-items:center;gap:12px;min-height:50px;padding:8px 12px;border-radius:12px;background:#f1f5f2;font-weight:650}
-time{font-variant-numeric:tabular-nums;color:#285745;font-size:.93rem}
-.recreo{background:#fff1cf;color:#63470b}
+li{display:grid;grid-template-columns:4.15rem 1fr;align-items:center;gap:12px;min-height:50px;padding:8px 12px;border-radius:12px;background:#f4edf5;font-weight:650}
+time{font-variant-numeric:tabular-nums;color:#41436a;font-size:.93rem}
+.recreo{background:#ffe2d8;color:#722945}
 .recreo time{color:inherit}
-.salida{background:#dceee4}
+.salida{background:#f9dce6}
 .short{display:none}
 @media(max-width:540px){.short{display:inline}.full{display:none}}
+
+header{border:1px solid #41436a}
+section{border-top:4px solid #f64668}
+.class-info{min-width:0}
+.class-actions,.task-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.action{color:#41436a;background:white;border:1px solid #984063;border-radius:8px;padding:6px 10px;min-height:38px;font-size:.875rem}
+.action[aria-pressed=true],.primary{background:#984063;color:white}
+.task-list{display:grid;gap:4px;margin-top:8px;font-size:.875rem;color:#41436a;overflow-wrap:anywhere;white-space:pre-wrap}
+dialog{width:min(440px,calc(100% - 32px));border:2px solid #984063;border-radius:20px;color:#28374a;padding:20px}
+dialog::backdrop{background:#28374ad9}
+dialog form{display:grid;gap:12px}
+dialog label{display:grid;gap:4px;font-weight:650}
+dialog textarea,dialog input{width:100%;font:inherit;padding:8px;border:1px solid #984063;border-radius:8px}
+dialog p{margin:0;font-size:.875rem}
+#status{margin:12px 0 0;color:#ffe6df}
+#status:empty{display:none}
+@media(max-width:420px){li{grid-template-columns:3rem 1fr;gap:6px}}
 </style>
 </head>
 <body>
@@ -49,6 +66,21 @@ time{font-variant-numeric:tabular-nums;color:#285745;font-size:.93rem}
 <div class="heading"><h2 id="selected"></h2><span>08:00–14:30</span></div>
 <ol id="schedule"></ol>
 </section>
+<p id="status" role="status"></p>
+<dialog id="homework" aria-labelledby="homework-title">
+<form id="homework-form">
+<h2 id="homework-title">Añadir deber</h2>
+<label>¿Qué deber tienes?<textarea name="description" rows="3" maxlength="500" required></textarea></label>
+<label>Fecha de entrega<input name="due" type="date"></label>
+<p>Elige una fecha para añadir el deber a Calendario.</p>
+<div class="task-actions">
+<button class="action primary" type="submit">Guardar</button>
+<button class="action" type="submit" value="notes">Compartir a Notas</button>
+<button class="action" type="submit" value="calendar">Añadir a Calendario</button>
+<button class="action" type="button" id="cancel">Cancelar</button>
+</div>
+</form>
+</dialog>
 </main>
 <script>
 const days = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes"];
@@ -64,7 +96,125 @@ const subjects = [
 const nav = document.querySelector("#days");
 const soundButton = document.querySelector("#sound");
 const schedule = document.querySelector("#schedule");
+const dialog = document.querySelector("#homework");
+const form = document.querySelector("#homework-form");
+const status = document.querySelector("#status");
+const due = form.elements.due;
+const description = form.elements.description;
+const storageKey = "mi-horario-seguimiento-v1";
+let records = {};
+try {
+  records = JSON.parse(localStorage.getItem(storageKey)) || {};
+} catch {}
+let currentDay;
+let activeClass;
 let audio;
+
+function saveRecords() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(records));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function action(label, handler) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "action";
+  button.textContent = label;
+  button.addEventListener("click", handler);
+  return button;
+}
+
+function download(name, content, type) {
+  const url = URL.createObjectURL(new Blob([content], {type}));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = name;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+}
+
+function noteText(subject, task) {
+  return [subject, task.text, task.due && "Entrega: " + task.due].filter(Boolean).join("\n");
+}
+
+async function shareNote(subject, task) {
+  const text = noteText(subject, task);
+  const file = new File([text], "deber.txt", {type:"text/plain"});
+  try {
+    if (navigator.canShare?.({files:[file]})) {
+      await navigator.share({files:[file]});
+      return;
+    }
+    if (navigator.share) {
+      await navigator.share({text});
+      return;
+    }
+  } catch (error) {
+    if (error.name === "AbortError") return;
+  }
+  download("deber.txt", text, "text/plain;charset=utf-8");
+  status.textContent = "Abre deber.txt y compártelo con Notas.";
+}
+
+function calendarFile(subject, task) {
+  const escape = value => value.replace(/\\/g, "\\\\").replace(/\r?\n/g, "\\n").replace(/([,;])/g, "\\$1");
+  const fold = line => {
+    const encoder = new TextEncoder();
+    let result = "";
+    let bytes = 0;
+    for (const char of line) {
+      const size = encoder.encode(char).length;
+      if (bytes + size > 75) {
+        result += "\r\n ";
+        bytes = 1;
+      }
+      result += char;
+      bytes += size;
+    }
+    return result;
+  };
+  return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Mi horario//Deberes//ES",
+    "BEGIN:VEVENT", "UID:" + task.id + "@mi-horario",
+    "DTSTAMP:" + new Date().toISOString().replace(/[-:]|\.\d{3}/g, ""),
+    "DTSTART;VALUE=DATE:" + task.due.replaceAll("-", ""),
+    "SUMMARY:" + escape("Entrega de " + subject), "DESCRIPTION:" + escape(task.text),
+    "END:VEVENT", "END:VCALENDAR", ""].map(fold).join("\r\n");
+}
+
+function exportCalendar(subject, task) {
+  download("deber.ics", calendarFile(subject, task), "text/calendar;charset=utf-8");
+  status.textContent = "Abre deber.ics con Calendario para añadir la entrega.";
+}
+
+document.querySelector("#cancel").addEventListener("click", () => dialog.close());
+description.addEventListener("input", () => description.setCustomValidity(""));
+due.addEventListener("input", () => due.setCustomValidity(""));
+for (const button of form.querySelectorAll('button[type="submit"]')) {
+  button.addEventListener("click", () => due.setCustomValidity(""));
+}
+form.addEventListener("submit", event => {
+  event.preventDefault();
+  const destination = event.submitter?.value;
+  description.setCustomValidity(description.value.trim() ? "" : "Escribe el deber.");
+  due.setCustomValidity(destination === "calendar" && !due.value ? "Elige la fecha de entrega." : "");
+  if (!form.reportValidity()) return;
+  const {key, subject} = activeClass;
+  const record = records[key] ??= {seen:false, tasks:[]};
+  const task = {id:globalThis.crypto?.randomUUID?.() ?? Date.now() + "-" + Math.random(), text:description.value.trim(), due:due.value};
+  record.tasks.push(task);
+  status.textContent = saveRecords() ? "Deber guardado en este navegador." : "El navegador no pudo guardar el deber de forma permanente.";
+  dialog.close();
+  showDay(currentDay);
+  schedule.querySelector('[data-class="' + key + '"]')?.focus();
+  if (destination === "notes") void shareNote(subject, task);
+  if (destination === "calendar") exportCalendar(subject, task);
+});
 let soundEnabled = true;
 
 async function playTone() {
@@ -90,6 +240,7 @@ async function playTone() {
 }
 
 function showDay(index) {
+  currentDay = index;
   document.querySelector("#selected").textContent = days[index];
   Array.from(nav.children).forEach((button, position) => {
     button.setAttribute("aria-pressed", String(position === index));
@@ -106,6 +257,51 @@ function showDay(index) {
     const label = document.createElement("span");
     label.textContent = name;
     row.append(time, label);
+    if (position === 3 || position === 7) return row;
+    const key = index + "-" + position;
+    const record = records[key] ?? {seen:false, tasks:[]};
+    const info = document.createElement("div");
+    info.className = "class-info";
+    info.append(label);
+    const actions = document.createElement("div");
+    actions.className = "class-actions";
+    const seen = action("Visto", () => {
+      record.seen = !record.seen;
+      records[key] = record;
+      updateSeen();
+      status.textContent = saveRecords() ? "" : "El navegador no pudo guardar el cambio de forma permanente.";
+    });
+    function updateSeen() {
+      seen.textContent = record.seen ? "✓ Visto" : "Visto";
+      seen.setAttribute("aria-pressed", String(record.seen));
+    }
+    seen.setAttribute("aria-label", "Visto · " + name);
+    updateSeen();
+    const add = action("Añadir deber", () => {
+      activeClass = {key, subject:name};
+      form.reset();
+      due.setCustomValidity("");
+      description.setCustomValidity("");
+      document.querySelector("#homework-title").textContent = "Deber de " + name;
+      dialog.showModal();
+    });
+    add.dataset.class = key;
+    add.setAttribute("aria-label", "Añadir deber · " + name);
+    actions.append(seen, add);
+    info.append(actions);
+    for (const task of record.tasks) {
+      const item = document.createElement("div");
+      item.className = "task-list";
+      const text = document.createElement("span");
+      text.textContent = task.text + (task.due ? " · Entrega " + task.due : "");
+      const options = document.createElement("div");
+      options.className = "task-actions";
+      options.append(action("Compartir a Notas", () => void shareNote(name, task)));
+      if (task.due) options.append(action("Añadir a Calendario", () => exportCalendar(name, task)));
+      item.append(text, options);
+      info.append(item);
+    }
+    row.append(info);
     return row;
   }));
 }
